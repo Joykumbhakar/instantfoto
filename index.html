@@ -6,8 +6,13 @@
     
     <!-- PWA Setup -->
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#8B5CF6">
-    <link rel="apple-touch-icon" href="icon.svg">
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="GovPhoto">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
     <!-- SEO Tags -->
     <title>Gov Photo Pro: Glass Edition | Instant Background Remover & Photo Editor</title>
     <meta name="description" content="Premium photo editing tool for Cybercafes and Photocopy stores. Instant background removal, AI formatting, image compressor, and passport photo layout generator.">
@@ -41,6 +46,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="anyfile-studio.css">
+    <link rel="stylesheet" href="studio-extras.css">
 
     <style>
         :root {
@@ -1057,7 +1064,11 @@
             </button>
             <div class="icon-actions-container" id="icon-actions">
                 <button class="btn-icon" onclick="openQuickActions()" title="Quick Actions (Ctrl+K)"><i class="ph-bold ph-magnifying-glass"></i><span class="action-label">Quick Actions</span></button>
+                <button class="btn-icon" onclick="openAnyFileStudio()" title="Any File to JPG, JPEG or PNG Multi-Document Editor"><i class="ph-bold ph-files"></i><span class="action-label">Any File → JPG/PNG</span></button>
+                <button class="btn-icon" id="btn-header-pdf-unlock" onclick="openPdfUnlockModal()" title="PDF Unlocker — Remove Password"><i class="ph-bold ph-lock-open"></i><span class="action-label">PDF Unlocker</span></button>
                 <button class="btn-icon" onclick="openDocToJpgModal()" title="Any Document to .JPG & KB Compressor (0 KB – 1 MB)"><i class="ph-bold ph-file-jpg"></i><span class="action-label">Doc → .JPG (KB)</span></button>
+                <button class="btn-icon" id="btn-header-share-site" onclick="openShareSiteModal()" title="Share Website (QR Code & Link)"><i class="ph-bold ph-share-network"></i><span class="action-label">Share Website</span></button>
+                <button class="btn-icon" id="btn-header-install-pwa" onclick="openApplePwaModal()" title="Install GovPhoto Studio App (PWA)"><i class="ph-bold ph-device-mobile"></i><span class="action-label">Install App</span></button>
                 <button class="btn-icon" onclick="openSignaturePadModal()" title="Draw Digital Signature"><i class="ph-bold ph-signature"></i><span class="action-label">Draw Signature</span></button>
                 <button class="btn-icon" onclick="openDashboard()" title="Dashboard & Credits"><i class="ph-bold ph-chart-line-up"></i><span class="action-label">Dashboard</span></button>
                 <button class="btn-icon" onclick="openSettings()" title="Studio Settings"><i class="ph-bold ph-gear"></i><span class="action-label">Settings</span></button>
@@ -1103,6 +1114,28 @@
                     <div class="entry action-item" data-tags="upload new open photo file" onclick="closeQuickActions(); document.getElementById('upInput').click();">
                         <div class="icon glass-panel"><i class="ph-bold ph-upload-simple"></i></div>
                         <div class="desc"><label>Upload a Photo or Document</label><span>Select any image or document from your device to edit</span></div>
+                    </div>
+
+                    <div class="entry action-item" data-tags="any file format convert jpeg jpg png multiple carousel free crop rotate white background text draw" onclick="closeQuickActions(); openAnyFileStudio();">
+                        <div class="icon glass-panel"><i class="ph-bold ph-files"></i></div>
+                        <div class="desc"><label>Any File to JPG / JPEG / PNG (Multi-Doc Studio)</label><span>Upload single or multiple files, swipe like Instagram, free-crop, rotate, expand white BG, add text &amp; draw</span></div>
+                        <p class="badge">NEW</p>
+                    </div>
+
+                    <div class="entry action-item" data-tags="pdf unlock password remove decrypt passwordless image" onclick="closeQuickActions(); openPdfUnlockModal();">
+                        <div class="icon glass-panel"><i class="ph-bold ph-lock-open"></i></div>
+                        <div class="desc"><label>PDF Unlocker (Remove PDF Password)</label><span>Enter password to download a password-less PDF or save pages as JPG/JPEG/PNG</span></div>
+                        <p class="badge">NEW</p>
+                    </div>
+
+                    <div class="entry action-item" data-tags="share website qr code link url copy" onclick="closeQuickActions(); openShareSiteModal();">
+                        <div class="icon glass-panel"><i class="ph-bold ph-share-network"></i></div>
+                        <div class="desc"><label>Share Website (QR Code &amp; Link)</label><span>Generate scannable QR code or copy website link instantly</span></div>
+                    </div>
+
+                    <div class="entry action-item" data-tags="install pwa app home screen offline apple" onclick="closeQuickActions(); openApplePwaModal();">
+                        <div class="icon glass-panel"><i class="ph-bold ph-device-mobile"></i></div>
+                        <div class="desc"><label>Install App (PWA)</label><span>Add GovPhoto Studio to your home screen for offline use</span></div>
                     </div>
 
                     <div class="entry action-item" data-tags="document pdf converter jpg compressor kb mb size slider 0kb 1mb" onclick="closeQuickActions(); openDocToJpgModal();">
@@ -1685,11 +1718,13 @@
             <h3>Drop any Photo or Document here or Paste with Ctrl+V</h3>
             <p class="text-muted">Supports Any Format: JPG, PNG, WebP, PDF, SVG, BMP, TIFF, DOC/TXT → Instant .JPG</p>
             <div class="flex-row gap-3 mt-2" style="flex-wrap: wrap; justify-content: center;">
-                <button class="btn btn-glass" onclick="document.getElementById('upInput').click()"><i class="ph-bold ph-folder"></i> Browse Files</button>
-                <button class="btn btn-filled" onclick="openDocToJpgModal()" style="padding: 10px 16px;"><i class="ph-bold ph-file-jpg"></i> Any Doc → .JPG (0 KB–1 MB)</button>
+                <button class="btn btn-filled se-gradient-btn" id="btn-home-choose-file" onclick="document.getElementById('upInput').click()" style="padding: 11px 20px;"><i class="ph-bold ph-folder-open"></i> Choose File</button>
+                <button class="btn btn-glass" id="btn-open-anyfile-studio" onclick="openAnyFileStudio()"><i class="ph-bold ph-files"></i> Any File → JPG / JPEG / PNG</button>
+                <button class="btn btn-glass" id="btn-open-pdf-unlocker" onclick="openPdfUnlockModal()"><i class="ph-bold ph-lock-open"></i> Unlock PDF</button>
+                <button class="btn btn-glass" onclick="openDocToJpgModal()"><i class="ph-bold ph-file-jpg"></i> Doc → .JPG (0 KB–1 MB)</button>
                 <button class="btn btn-glass" onclick="openCameraModal()"><i class="ph-bold ph-camera"></i> Live Camera</button>
                 <button class="btn btn-glass" onclick="openSignaturePadModal()"><i class="ph-bold ph-signature"></i> Draw Signature</button>
-                <button class="btn btn-glass" onclick="pasteFromClipboardButton()"><i class="ph-bold ph-clipboard"></i> Paste Clipboard</button>
+                <button class="btn btn-glass" id="btn-home-share" onclick="openShareSiteModal()"><i class="ph-bold ph-share-network"></i> Share QR / Link</button>
             </div>
         </div>
 
@@ -1710,6 +1745,22 @@
             <div class="list-card">
                 <div class="list-header">
                     <h3><i class="ph-bold ph-lightning"></i> AI & Studio Tools</h3>
+                </div>
+                <div class="list-item" onclick="openAnyFileStudio()">
+                    <div class="item-icon" style="background: rgba(79, 70, 229, 0.14); color: var(--primary);"><i class="ph-bold ph-files"></i></div>
+                    <div class="item-info">
+                        <h4>Any File to JPG, JPEG or PNG (Multi-Doc)</h4>
+                        <p>Swipe between files like Instagram · Free-crop, rotate, white BG, text &amp; draw</p>
+                    </div>
+                    <i class="ph-bold ph-caret-right action-arrow"></i>
+                </div>
+                <div class="list-item" onclick="openPdfUnlockModal()">
+                    <div class="item-icon" style="background: rgba(37, 99, 235, 0.12); color: #2563eb;"><i class="ph-bold ph-lock-open"></i></div>
+                    <div class="item-info">
+                        <h4>PDF Unlocker (Password Remover)</h4>
+                        <p>Unlock password-protected PDF &amp; download password-less PDF or JPG/PNG</p>
+                    </div>
+                    <i class="ph-bold ph-caret-right action-arrow"></i>
                 </div>
                 <div class="list-item" onclick="openDocToJpgModal()">
                     <div class="item-icon" style="background: rgba(79, 70, 229, 0.12); color: var(--primary);"><i class="ph-bold ph-file-jpg"></i></div>
@@ -7564,5 +7615,7 @@
         });
     }
 </script>
+<script type="module" src="anyfile-studio.js"></script>
+<script type="module" src="studio-extras.js"></script>
 </body>
 </html>

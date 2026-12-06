@@ -37,7 +37,12 @@ const explicitFiles = new Set([
   'firebase-applet-config.json',
   'sitemap.xml',
   'sw.js',
-  'icon.svg'
+  'icon.svg',
+  'anyfile-studio.html',
+  'anyfile-studio.js',
+  'anyfile-studio.css',
+  'studio-extras.js',
+  'studio-extras.css'
 ]);
 
 const entries = fs.readdirSync('.', { withFileTypes: true });
@@ -49,6 +54,19 @@ for (const entry of entries) {
   if (explicitFiles.has(entry.name) || staticExtensions.has(ext)) {
     fs.copyFileSync(entry.name, path.join(outDir, entry.name));
     copiedCount++;
+  }
+}
+
+// Copy shared browser ES module(s) under lib/ (excluding test files)
+const libSrc = path.resolve('lib');
+if (fs.existsSync(libSrc)) {
+  const libDest = path.join(outDir, 'lib');
+  fs.mkdirSync(libDest, { recursive: true });
+  for (const entry of fs.readdirSync(libSrc, { withFileTypes: true })) {
+    if (entry.isFile() && entry.name.endsWith('.js') && !entry.name.endsWith('.test.js')) {
+      fs.copyFileSync(path.join(libSrc, entry.name), path.join(libDest, entry.name));
+      copiedCount++;
+    }
   }
 }
 

@@ -1,57 +1,57 @@
-const CACHE_NAME = 'govphoto-v1';
+const CACHE_NAME = 'govphoto-v3';
 const ASSETS = [
     './',
     './index.html',
     './photo_tool.html',
+    './anyfile-studio.html',
     './manifest.json',
-    './icon.svg'
+    './icon.svg',
+    './pwa-192x192.png',
+    './pwa-512x512.png',
+    './apple-touch-icon.png',
+    './anyfile-studio.css',
+    './anyfile-studio.js',
+    './studio-extras.css',
+    './studio-extras.js',
+    './lib/anyfile-core.js',
+    './lib/studio-extras-core.js'
 ];
 
-// Install event - cache assets
 self.addEventListener('install', (event) => {
     event.waitUntil(
-        caches.open(CACHE_NAME).then((cache) => {
-            return cache.addAll(ASSETS);
-        })
+        caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS).catch(() => {}))
     );
     self.skipWaiting();
 });
 
-// Activate event - clean up old caches
 self.addEventListener('activate', (event) => {
     event.waitUntil(
-        caches.keys().then((cacheNames) => {
-            return Promise.all(
+        caches.keys().then((cacheNames) =>
+            Promise.all(
                 cacheNames.map((cache) => {
                     if (cache !== CACHE_NAME) {
                         return caches.delete(cache);
                     }
                 })
-            );
-        })
+            )
+        )
     );
     self.clients.claim();
 });
 
-// Fetch event - serve from cache or network
 self.addEventListener('fetch', (event) => {
-    // Only cache GET requests
     if (event.request.method !== 'GET') return;
-    
-    // Don't intercept API calls
     if (event.request.url.includes('/api/')) return;
 
     event.respondWith(
-        caches.match(event.request).then((cachedResponse) => {
-            if (cachedResponse) {
-                return cachedResponse;
-            }
-            return fetch(event.request).then((response) => {
-                // Optionally cache new dynamic assets here if needed
+        fetch(event.request)
+            .then((response) => {
+                if (response && response.status === 200 && response.type === 'basic') {
+                    const clone = response.clone();
+                    caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+                }
                 return response;
-            }).catch(() => {
-                // Optional: Return an offline fallback page here
-            });
-        })
+            })
+            .catch(() => caches.match(event.request))
     );
 });
