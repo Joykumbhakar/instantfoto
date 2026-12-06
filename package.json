@@ -6,13 +6,12 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "build": "node -c server.js",
+    "build": "node build.js",
     "lint": "node -c server.js"
   },
   "devDependencies": {
     "@firebase/eslint-plugin-security-rules": "^0.0.2",
-    "eslint": "^10.16.0",
-    "vercel": "latest"
+    "eslint": "^10.16.0"
   },
   "dependencies": {
     "@google/genai": "^3.7.0",
