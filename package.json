@@ -1,6 +1,7 @@
 {
   "name": "instantfoto",
   "version": "1.0.0",
+  "type": "module",
   "description": "",
   "scripts": {
     "dev": "node server.js",
@@ -9,9 +10,12 @@
     "lint": "node -c server.js"
   },
   "devDependencies": {
+    "@firebase/eslint-plugin-security-rules": "^0.0.2",
+    "eslint": "^10.16.0",
     "vercel": "latest"
   },
   "dependencies": {
+    "@google/genai": "^3.7.0",
     "express": "^5.3.0"
   }
 }
