@@ -2,8 +2,16 @@
   "name": "instantfoto",
   "version": "1.0.0",
   "description": "",
-  "scripts": {},
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node -c server.js",
+    "lint": "node -c server.js"
+  },
   "devDependencies": {
     "vercel": "latest"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
   }
 }

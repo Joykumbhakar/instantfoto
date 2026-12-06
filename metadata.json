@@ -1,0 +1,8 @@
+{
+  "name": "Gov Photo Pro: Glass Edition",
+  "description": "Premium photo editing tool for Cybercafes and Photocopy stores. Instant background removal, AI formatting, image compressor, and passport photo layout generator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
