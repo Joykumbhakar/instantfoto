@@ -1,4 +1,4 @@
-const CACHE_NAME = 'govphoto-v3';
+const CACHE_NAME = 'govphoto-v4';
 const ASSETS = [
     './',
     './index.html',
@@ -13,8 +13,11 @@ const ASSETS = [
     './anyfile-studio.js',
     './studio-extras.css',
     './studio-extras.js',
+    './custom-canvas.css',
+    './custom-canvas.js',
     './lib/anyfile-core.js',
-    './lib/studio-extras-core.js'
+    './lib/studio-extras-core.js',
+    './lib/custom-canvas-core.js'
 ];
 
 self.addEventListener('install', (event) => {

@@ -42,7 +42,9 @@ const explicitFiles = new Set([
   'anyfile-studio.js',
   'anyfile-studio.css',
   'studio-extras.js',
-  'studio-extras.css'
+  'studio-extras.css',
+  'custom-canvas.js',
+  'custom-canvas.css'
 ]);
 
 const entries = fs.readdirSync('.', { withFileTypes: true });

@@ -24,8 +24,6 @@ function mountStudioOverlay(initialMode = 'convert') {
 
   const root = document.createElement('div');
   root.id = 'anyfile-studio';
-  root.setAttribute('role', 'dialog');
-  root.setAttribute('aria-modal', 'true');
   root.setAttribute('aria-label', 'Any File to Image — JPEG, JPG, PNG & PDF Unlock');
 
   const params = new URLSearchParams();
@@ -47,7 +45,12 @@ function mountStudioOverlay(initialMode = 'convert') {
   });
 
   root.appendChild(frame);
-  document.body.appendChild(root);
+  const embeddedHost = document.getElementById('view-converter');
+  if (embeddedHost) {
+    embeddedHost.appendChild(root);
+  } else {
+    document.body.appendChild(root);
+  }
   STUDIO_HOST.mounted = true;
 }
 
@@ -57,9 +60,11 @@ export function openAnyFileStudio(options = {}) {
 
   mountStudioOverlay(mode);
 
-  const root = document.getElementById('anyfile-studio');
-  if (root) {
-    root.classList.add('open');
+  if (typeof window.switchStudioWorkspace === 'function') {
+    window.switchStudioWorkspace('convert', { skipConverterOpen: true });
+  } else {
+    const host = document.getElementById('view-converter');
+    if (host) host.style.display = 'flex';
   }
 
   if (STUDIO_HOST.loaded) {
@@ -69,9 +74,17 @@ export function openAnyFileStudio(options = {}) {
 }
 
 export function closeAnyFileStudio() {
-  const root = document.getElementById('anyfile-studio');
-  if (root) {
-    root.classList.remove('open');
+  if (typeof window.switchStudioWorkspace === 'function') {
+    window.switchStudioWorkspace('home');
+  } else {
+    const host = document.getElementById('view-converter');
+    if (host) host.style.display = 'none';
+  }
+}
+
+export function syncAnyFileStudioTheme() {
+  if (STUDIO_HOST.loaded) {
+    postToStudioFrame({ type: 'syncTheme', dark: isParentDarkMode() });
   }
 }
 
@@ -81,14 +94,6 @@ window.addEventListener('message', (event) => {
   }
 });
 
-window.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    const root = document.getElementById('anyfile-studio');
-    if (root && root.classList.contains('open')) {
-      closeAnyFileStudio();
-    }
-  }
-});
-
 window.openAnyFileStudio = openAnyFileStudio;
 window.closeAnyFileStudio = closeAnyFileStudio;
+window.syncAnyFileStudioTheme = syncAnyFileStudioTheme;

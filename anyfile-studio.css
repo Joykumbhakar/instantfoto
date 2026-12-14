@@ -1,21 +1,25 @@
-/* Isolated Full-Screen Container for the Any-File Converter & PDF Unlock Studio */
-#anyfile-studio {
-  position: fixed;
-  inset: 0;
-  z-index: 9500;
+/* Unified Embedded Container for the Any-File Converter & PDF Unlock Workspace */
+.view-converter {
+  flex: 1;
+  min-height: 0;
   display: none;
-  background: #F5F5F7;
-  opacity: 0;
-  transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg-secondary, #F5F5F7);
+}
+
+#anyfile-studio {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: var(--bg-secondary, #F5F5F7);
 }
 
 body.dark #anyfile-studio {
   background: #09090b;
-}
-
-#anyfile-studio.open {
-  display: block;
-  opacity: 1;
 }
 
 #anyfile-studio-frame {
